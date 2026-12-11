@@ -1,0 +1,33 @@
+import math
+
+n = int(input())
+
+sx = [0, 0, 0]
+sy = [[0, 0, 0] for _ in range(3)]
+sq = [0, 0, 0]
+
+for _ in range(n):
+    m, p, c = map(int, input().split())
+    a = [m, p, c]
+
+    for i in range(3):
+        sx[i] += a[i]
+        sq[i] += a[i] * a[i]
+
+    for i in range(3):
+        for j in range(i + 1, 3):
+            sy[i][j] += a[i] * a[j]
+
+def correlation(i, j):
+    numerator = n * sy[min(i, j)][max(i, j)] - sx[i] * sx[j]
+
+    denominator = math.sqrt(
+        (n * sq[i] - sx[i] ** 2) *
+        (n * sq[j] - sx[j] ** 2)
+    )
+
+    return numerator / denominator
+
+print(f"{correlation(0, 1):.2f}")
+print(f"{correlation(1, 2):.2f}")
+print(f"{correlation(2, 0):.2f}")
