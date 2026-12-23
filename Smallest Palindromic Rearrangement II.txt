@@ -1,0 +1,68 @@
+class Solution {
+public:
+    string smallestPalindrome(string s, int k) {
+        int freq[26] = {0};
+
+        for(char c : s) {
+            freq[c - 'a']++;
+        }
+
+        string first = "", middle = "";
+
+        for(int i = 0; i < 26; i++) {
+            if(freq[i] % 2 == 1) {
+                middle = char('a' + i);
+            }
+
+            for(int j = 0; j < freq[i] / 2; j++) {
+                first += char('a' + i);
+            }
+        }
+
+        int n = first.size();
+
+        vector<long long> fact(n + 1, 1);
+
+        for(int i = 1; i <= n; i++) {
+            fact[i] = min(1000001LL, fact[i - 1] * i);
+        }
+
+        long long total = fact[n];
+
+        for(int i = 0; i < 26; i++) {
+            total /= fact[freq[i] / 2];
+        }
+
+        if(k > total) return "";
+
+        string ans = "";
+
+        for(int pos = 0; pos < n; pos++) {
+            for(int i = 0; i < 26; i++) {
+                if(freq[i] < 2) continue;
+
+                freq[i] -= 2;
+
+                long long ways = fact[n - pos - 1];
+
+                for(int j = 0; j < 26; j++) {
+                    ways /= fact[freq[j] / 2];
+                }
+
+                if(k > ways) {
+                    k -= ways;
+                    freq[i] += 2;
+                }
+                else {
+                    ans += char('a' + i);
+                    break;
+                }
+            }
+        }
+
+        string second = ans;
+        reverse(second.begin(), second.end());
+
+        return ans + middle + second;
+    }
+};
