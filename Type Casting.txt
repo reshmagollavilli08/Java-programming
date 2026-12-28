@@ -1,0 +1,17 @@
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double d = sc.nextDouble();
+
+        int a = (int) d;
+        short b = (short) a;
+        byte c = (byte) a;
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+    }
+}
